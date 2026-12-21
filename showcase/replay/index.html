@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>一录即玩 · 两关试玩 · 折光</title
+  ><link rel="stylesheet" href="../style.css" />
+  <style>
+    #board {
+      background:
+        radial-gradient(ellipse at 15% 55%, #174049, transparent 65%), #0c1927;
+      border: 1px solid #88ccea25;
+      border-radius: 18px;
+      position: relative;
+      aspect-ratio: 7/4;
+      overflow: hidden;
+    }
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #board button {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 12.4%;
+      aspect-ratio: 1;
+      padding: 0;
+      background: #182e46;
+      border: 1px solid #75c1ed85;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 5px 10px #0003;
+    }
+    #board button:after {
+      content: "";
+      width: 82%;
+      height: 9%;
+      background: linear-gradient(#fff, #5ce3fd);
+      transform: rotate(-45deg);
+      border-radius: 12px;
+      transition: transform 0.2s;
+      box-shadow: 0 0 15px #5ce3fd60;
+    }
+    #board button.flip:after {
+      transform: rotate(45deg);
+    }
+    #board button.hint {
+      outline: 3px dashed #ffd180;
+    }
+    .beam {
+      stroke-dasharray: 8 23;
+      animation: go 1.4s linear infinite;
+    }
+    @keyframes go {
+      to {
+        stroke-dashoffset: -93;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .beam {
+        animation: none;
+      }
+    }
+    #feedback {
+      margin: 12px 0;
+      min-height: 28px;
+      color: var(--a);
+    }
+    .tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tools button {
+      text-align: center;
+      flex: 1;
+      white-space: nowrap;
+      padding: 8px;
+      font-size: 14px;
+    }
+    .intro {
+      margin-bottom: 20px;
+    }
+    .line {
+      margin-bottom: 10px;
+    }
+  </style>
+  <body style="--a: #ccf780">
+    <main>
+      <header>
+        <a href="https://github.com/DarkHummingbird#精选作品"
+          >← 贾东霖 / 作品集</a
+        ><a href="#app">一录即玩如何工作 ↓</a>
+      </header>
+      <div class="intro">
+        <small>04　/　REPLAY GAME　·　PLAYTEST</small>
+        <h1>折光 · 两关试玩</h1>
+        <p>
+          点击镜片引导光束，点亮金色目标。通过第一关后，可以调整第二关的难度。
+        </p>
+      </div>
+      <div class="grid">
+        <div>
+          <div class="line">
+            <small id="counter"></small><span id="steps"></span>
+          </div>
+          <div id="board">
+            <svg viewBox="0 0 700 400" aria-label="光路和目标"></svg>
+          </div>
+          <p id="feedback" role="status"></p>
+          <div class="tools">
+            <button id="reset">重置本关</button><button id="hint">提示</button
+            ><button id="next" class="primary" disabled>下一关</button>
+          </div>
+        </div>
+        <aside>
+          <h2>先试玩，再改规则</h2>
+          <p>
+            第一关只验证反射规则。选择第二关的路线长度，体验一次调整如何改变关卡。
+          </p>
+          <button data-mode="0" aria-pressed="true">标准路线 · 3 面镜子</button
+          ><button data-mode="1" aria-pressed="false">
+            进阶路线 · 4 面镜子
+          </button>
+          <p>
+            这是为作品集独立编写的交互示例，演示一录即玩的两关确认流程。网页不调用模型，也没有使用桌面端生成结果。
+          </p>
+        </aside>
+      </div>
+      <section class="detail" id="app">
+        <small>MACOS　/　REPLAY GAME STUDIO</small>
+        <h2>桌面端从一段录屏开始</h2>
+        <p>
+          导入 MP4 或 MOV，先核对 AI
+          识别的操作、反馈和胜负条件，再生成两关试玩。通过对话修改规则与难度，确认后可追加
+          5、10 或 20 关。
+        </p>
+        <a href="app.png"
+          ><img src="app.png" alt="一录即玩的录屏导入与创建游戏界面"
+        /></a>
+      </section>
+      <footer>
+        一录即玩 · 基于 Noobi.ai 扩展<a
+          href="https://github.com/DarkHummingbird/replay-game-studio/blob/main/README.zh-CN.md"
+          >桌面端安装与源码 ↗</a
+        >
+      </footer>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
